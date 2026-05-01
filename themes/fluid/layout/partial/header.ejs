@@ -1,0 +1,13 @@
+<!-- Header partial (Fluid) -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-brand" href="/"><%= theme.navbar.brand.text || config.title %></a>
+    <div class="nav-links">
+      <% const menu = theme.navbar.menu || {}; %>
+      <% const pageMap = { 'Home': '/', 'Archives': '/archives/', 'Categories': '/categories/', 'Tags': '/tags/', 'About': '/about/' }; %>
+      <% Object.keys(menu).forEach(name => { %>
+        <a href="<%= menu[name] %>"><%= name %></a>
+      <% }); %>
+    </div>
+  </div>
+</nav>

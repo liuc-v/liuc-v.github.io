@@ -1,0 +1,126 @@
+<!-- ============================
+  Homepage — index.ejs
+============================ -->
+<%- partial('partial/header') %>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge"><span class="dot"></span>Welcome to my digital garden</div>
+      <h1>你好，我是 <span>liuc-v</span></h1>
+      <p class="hero-sub">
+        一名热爱技术的开发者，专注于编程、算法与系统设计。
+        这里记录我的学习笔记、技术探索与生活感悟，欢迎交流探讨。
+      </p>
+      <div class="hero-cta">
+        <a href="/archives/" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          阅读博客
+        </a>
+        <a href="/about/" class="btn btn-ghost">关于我</a>
+      </div>
+
+      <div class="tags-strip">
+        <% const tagList = ['JavaScript', 'Python', '算法', '系统设计', '工具效率', '阅读', '技术随想']; %>
+        <% tagList.forEach(tag => { %>
+          <a href="/tags/" class="tag-chip"><%= tag %></a>
+        <% }); %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- What I Do -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">What I Do</p>
+      <h2 class="section-title">专注领域</h2>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon blue">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <h3>后端开发</h3>
+        <p>熟悉 Python、Go 等语言，构建高效可靠的服务端应用，关注性能优化与系统架构。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon purple">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <h3>算法与数据结构</h3>
+        <p>热衷于算法竞赛与问题建模，熟悉常用数据结构与算法技巧，持续精进。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon green">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h3>工具与效率</h3>
+        <p>追求高效的工作流，擅长配置开发环境、编写脚本、自动化重复任务。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Recent Posts -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-label">Recent Posts</p>
+      <h2 class="section-title">最新文章</h2>
+    </div>
+    <div class="post-list">
+      <% site.posts.sort('date', -1).limit(5).each(post => { %>
+        <div class="post-item">
+          <div class="post-date">
+            <span class="day"><%= post.date.format('DD') %></span>
+            <span class="month"><%= post.date.format('MMM') %></span>
+          </div>
+          <div class="post-body">
+            <h3><a href="<%- url_for(post.path) %>"><%= post.title %></a></h3>
+            <div class="post-meta">
+              <% if (post.categories && post.categories.length) { %>
+                <% post.categories.each(cat => { %>
+                  <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg> <%= cat.name %></span>
+                <% }); %>
+              <% } %>
+              <% if (post.tags && post.tags.length) { %>
+                <% post.tags.each(tag => { %>
+                  <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/></svg> <%= tag.name %></span>
+                <% }); %>
+              <% } %>
+            </div>
+          </div>
+        </div>
+      <% }); %>
+      <% if (!site.posts.length) { %>
+        <div style="text-align:center;padding:3rem;color:#334155;">
+          <p>还没有文章，<a href="/about/" style="color:#7dd3fc;">先来了解一下我吧</a> ~</p>
+        </div>
+      <% } %>
+    </div>
+    <% if (site.posts.length > 5) { %>
+      <div style="text-align:center;margin-top:2rem;">
+        <a href="/archives/" class="btn btn-ghost" style="display:inline-flex;">查看全部文章 →</a>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- partial('partial/footer') %>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    const href = a.getAttribute('href').replace(/\/$/, '') || '/';
+    if (href === location.pathname.replace(/\/$/, '') || location.pathname === href) {
+      a.style.color = '#7dd3fc';
+    }
+  });
+</script>

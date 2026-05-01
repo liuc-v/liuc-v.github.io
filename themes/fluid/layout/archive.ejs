@@ -1,0 +1,38 @@
+<!-- ============================
+  Archive — archive.ejs
+============================ -->
+<%- partial('partial/header') %>
+
+<section class="section" style="padding-top:6rem;">
+  <div class="container" style="max-width:820px;">
+    <div class="section-header">
+      <p class="section-label">Archive</p>
+      <h2 class="section-title">全部文章</h2>
+      <p style="font-size:.875rem;color:#475569;margin-top:.5rem;">
+        共 <%= site.posts.length %> 篇
+      </p>
+    </div>
+
+    <div class="archive-list">
+      <% const posts = site.posts.sort('date', -1); %>
+      <% let currentYear = null; %>
+      <% posts.each(post => { %>
+        <% const year = post.date.year(); %>
+        <% if (year !== currentYear) { %>
+          <% currentYear = year; %>
+          <div class="archive-year"><%= year %></div>
+        <% } %>
+        <div class="archive-item">
+          <span class="date"><%= post.date.format('MM-DD') %></span>
+          <a href="<%- url_for(post.path) %>" class="title"><%= post.title %></a>
+        </div>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<%- partial('partial/footer') %>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>

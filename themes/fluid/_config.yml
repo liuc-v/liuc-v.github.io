@@ -1,0 +1,112 @@
+# ================================================================
+#  Fluid 主题配置
+#  文档：https://fluid-dev.github.io/hexo-fluid-doc/
+# ================================================================
+
+#--------------- 全屏封面 --------------------
+index:
+  # 主页文章列表封面图，设为 cover 属性
+  cover:
+    enable: true
+    # image: /img/cover.jpg
+    # 渐变遮罩（可选）
+    gradient:
+      enable: true
+      angle: 150
+      start: '#2b2b2b'
+      end: '#243b55'
+
+  # 文章卡片显示标签（默认 true）
+  post_list_tag: true
+
+#--------------- 文章页 --------------------
+post:
+  # 文章顶部大图（banner），留空则用 cover
+  banner_img: /img/post_banner.jpg
+  # banner 高度
+  banner_img_height: 60
+  # 文章内头图
+  default: /img/default.jpg
+
+  # 文章标题上方信息
+  meta:
+    author: # 显示作者，默认显示 _config.yml 的 author
+    date: true
+    updated: true
+    categories: true
+    tags: true
+
+  # 版权声明
+  copyright:
+    enable: true
+    default_text: '本文采用 CC BY-NC-SA 4.0 许可协议，转载须注明出处。'
+
+#--------------- 导航栏 --------------------
+navbar:
+  # 固定顶部
+  fixed: true
+  # Logo（支持本地图片或文字）
+  brand:
+    enable: true
+    text: liuc-v
+    # logo: /img/logo.png
+  # 导航链接
+  menu:
+    Home: /
+    Archives: /archives/
+    Categories: /categories/
+    Tags: /tags/
+    About: /about/
+
+#--------------- 侧边栏 --------------------
+sidebar:
+  # 左侧
+  left:
+    enable: false
+  # 右侧
+  right:
+    enable: true
+    sticky: false
+
+#--------------- 页脚 --------------------
+footer:
+  # 站点建立年份
+  since: 2026
+  # 版权信息
+  copyright:
+    enable: true
+    text: 'liuc-v · Powered by Hexo & Fluid'
+
+#--------------- 代码高亮 --------------------
+highlight:
+  # 代码块显示行号
+  line_number: true
+  # 代码块高亮语言标签
+  language: true
+
+#--------------- 数学公式 --------------------
+math:
+  enable: false
+
+#--------------- 搜索 --------------------
+search:
+  enable: false
+
+#--------------- 友链 --------------------
+links:
+  enable: true
+  # 添加你自己的链接
+  items:
+    - title: GitHub
+      url: https://github.com/liuc-v
+    - title: Email
+      url: mailto:example@example.com
+
+#--------------- 其他 --------------------
+# 访问量统计（不启用）
+busuanzi:
+  enable: false
+
+# Gitalk / Waline 等评论系统（暂不启用）
+comment:
+  enable: false

@@ -1,0 +1,14 @@
+<!-- ============================
+  Static Page (About, Tags, Categories, etc.) — page.ejs
+============================ -->
+<%- partial('partial/header') %>
+
+<div style="max-width:900px;margin:0 auto;padding:5rem 2rem 6rem;">
+  <%- page.content %>
+</div>
+
+<%- partial('partial/footer') %>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
